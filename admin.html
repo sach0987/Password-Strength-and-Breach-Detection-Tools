@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel - Admin Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Segoe UI', sans-serif; padding: 40px; }
+        .header { border-bottom: 1px solid #334155; padding-bottom: 20px; margin-bottom: 30px; }
+        .header h1 { color: #3b82f6; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+        .stat-card { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; text-align: center; }
+        .stat-card i { font-size: 30px; margin-bottom: 10px; color: #94a3b8; }
+        .stat-card h2 { font-size: 36px; margin: 10px 0; color: #fff; }
+        .chart-container { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; width: 100%; max-width: 600px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1><i class="fa-solid fa-server"></i> Backend Telemetry Dashboard</h1>
+        <p>Live security metrics from user interactions.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <i class="fa-solid fa-users-viewfinder"></i>
+            <h3>Total Passwords Analyzed</h3>
+            <h2 id="totalScans">0</h2>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #ef4444;"></i>
+            <h3>Breached Credentials Found</h3>
+            <h2 id="breachedCount" style="color: #ef4444;">0</h2>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-brain" style="color: #10b981;"></i>
+            <h3>Average Entropy Score</h3>
+            <h2 id="avgEntropy" style="color: #10b981;">0 bits</h2>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="breachChart"></canvas>
+    </div>
+
+    <script>
+        async function loadData() {
+            try {
+                const response = await fetch('/api/stats');
+                const data = await response.json();
+
+                document.getElementById('totalScans').textContent = data.totalScans;
+                document.getElementById('breachedCount').textContent = data.breachedCount;
+                document.getElementById('avgEntropy').textContent = data.avgEntropy + " bits";
+
+                // Render Chart
+                const ctx = document.getElementById('breachChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Safe Passwords', 'Breached Passwords'],
+                        datasets: [{
+                            data: [data.safeCount, data.breachedCount],
+                            backgroundColor: ['#10b981', '#ef4444'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#fff' } } } }
+                });
+            } catch (err) {
+                console.error("Failed to load dashboard data");
+            }
+        }
+        loadData();
+    </script>
+</body>
+</html>

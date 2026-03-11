@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Password Guardian</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="bg-glow glow-blue"></div>
+    <div class="bg-glow glow-purple"></div>
+
+    <div class="dashboard-container">
+        <header class="app-header">
+            <h1><i class="fa-solid fa-shield-virus"></i> Sentinel <span>Password Guardian</span></h1>
+            <div class="header-status">System Online <span class="pulse-dot"></span></div>
+        </header>
+
+        <main class="dashboard-grid">
+            
+            <section class="panel input-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-keyboard"></i> Credential Input</h2>
+                </div>
+                
+                <div class="input-group">
+                    <label for="passwordInput">Target Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="passwordInput" placeholder="Enter password or generate one..." autocomplete="new-password">
+                        <div class="input-actions">
+                            <i class="fa-solid fa-eye" id="togglePassword" title="Toggle Visibility"></i>
+                            <i class="fa-solid fa-copy" id="copyPassword" title="Copy"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="btn-primary">
+                    <i class="fa-solid fa-bolt"></i> Generate Cryptographic Key
+                </button>
+
+                <div class="requirements-box">
+                    <h3>Complexity Requirements</h3>
+                    <ul class="requirements" id="requirements">
+                        <li id="req-length" class="invalid"><i class="fa-solid fa-circle-xmark"></i> 8+ Characters</li>
+                        <li id="req-upper" class="invalid"><i class="fa-solid fa-circle-xmark"></i> Uppercase Letter</li>
+                        <li id="req-number" class="invalid"><i class="fa-solid fa-circle-xmark"></i> Numeric Digit</li>
+                        <li id="req-symbol" class="invalid"><i class="fa-solid fa-circle-xmark"></i> Special Symbol</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="panel analytics-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-chart-network"></i> Real-Time Analysis</h2>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span>Cryptographic Strength</span>
+                        <span id="strengthText" class="badge badge-neutral">Awaiting Input</span>
+                    </div>
+                    <div class="meter-container">
+                        <div id="meter"></div>
+                    </div>
+                </div>
+
+                <div class="metric-grid">
+                    <div class="metric-box">
+                        <i class="fa-solid fa-stopwatch"></i>
+                        <h4>Brute-Force Estimate</h4>
+                        <p id="timeToCrack">Instant</p>
+                    </div>
+                    <div class="metric-box">
+                        <i class="fa-solid fa-calculator"></i>
+                        <h4>Entropy Score</h4>
+                        <p id="entropyScore">0 bits</p>
+                    </div>
+                </div>
+
+                <div class="threat-panel" id="breachPanel">
+                    <div class="threat-header">
+                        <i class="fa-solid fa-radar"></i>
+                        <h3>Threat Intelligence (HIBP)</h3>
+                    </div>
+                    <div class="threat-content" id="breachAlert">
+                        <p class="safe-text"><i class="fa-solid fa-shield-check"></i> No known breaches detected.</p>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
